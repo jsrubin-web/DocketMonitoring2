@@ -1,0 +1,8 @@
+{
+  "Academic freedom": "\"academic freedom\"",
+  "Shared governance": "\"shared governance\" AND (faculty OR professor OR university OR college)",
+  "Faculty handbook": "\"faculty handbook\"",
+  "Tenure (faculty)": "tenure AND (faculty OR professor OR university OR college) AND NOT \"tenure of office\"",
+  "AAUP": "AAUP OR \"American Association of University Professors\"",
+  "Jewish Voice for Peace": "\"Jewish Voice for Peace\""
+}

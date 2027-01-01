@@ -1,0 +1,735 @@
+{
+ "sample": true,
+ "updated": "2027-01-01T05:07:59+00:00",
+ "queries": [
+  "Academic freedom",
+  "Shared governance",
+  "Faculty handbook",
+  "Tenure (faculty)",
+  "AAUP",
+  "Jewish Voice for Peace"
+ ],
+ "items": [
+  {
+   "doc_id": "100004",
+   "docket_id": "9003",
+   "date_filed": "2026-12-29",
+   "first_seen": "2026-12-29",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9003 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09003",
+   "entry": "20",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100010",
+   "docket_id": "9007",
+   "date_filed": "2026-12-27",
+   "first_seen": "2026-12-27",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9007 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09007",
+   "entry": "34",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100007",
+   "docket_id": "9014",
+   "date_filed": "2026-12-21",
+   "first_seen": "2026-12-21",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9014 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09014",
+   "entry": "37",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100001",
+   "docket_id": "9000",
+   "date_filed": "2026-12-13",
+   "first_seen": "2026-12-13",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09000",
+   "entry": "36",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100021",
+   "docket_id": "9000",
+   "date_filed": "2026-12-12",
+   "first_seen": "2026-12-12",
+   "keywords": [
+    "AAUP"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09000",
+   "entry": "3",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>aaup</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100025",
+   "docket_id": "9000",
+   "date_filed": "2026-12-11",
+   "first_seen": "2026-12-11",
+   "keywords": [
+    "AAUP"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09000",
+   "entry": "32",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>aaup</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100038",
+   "docket_id": "9011",
+   "date_filed": "2026-12-11",
+   "first_seen": "2026-12-11",
+   "keywords": [
+    "AAUP",
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9011 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09011",
+   "entry": "60",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>aaup</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100013",
+   "docket_id": "9011",
+   "date_filed": "2026-12-09",
+   "first_seen": "2026-12-09",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9011 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09011",
+   "entry": "21",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100028",
+   "docket_id": "9006",
+   "date_filed": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9006 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09006",
+   "entry": "3",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100024",
+   "docket_id": "9000",
+   "date_filed": "2026-12-06",
+   "first_seen": "2026-12-06",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09000",
+   "entry": "48",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100034",
+   "docket_id": "9004",
+   "date_filed": "2026-12-06",
+   "first_seen": "2026-12-06",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9004 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09004",
+   "entry": "52",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100030",
+   "docket_id": "9000",
+   "date_filed": "2026-12-05",
+   "first_seen": "2026-12-05",
+   "keywords": [
+    "Shared governance",
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09000",
+   "entry": "17",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100029",
+   "docket_id": "9010",
+   "date_filed": "2026-12-04",
+   "first_seen": "2026-12-04",
+   "keywords": [
+    "Tenure (faculty)",
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09010",
+   "entry": "54",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100041",
+   "docket_id": "9002",
+   "date_filed": "2026-12-04",
+   "first_seen": "2026-12-04",
+   "keywords": [
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9002 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09002",
+   "entry": "22",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100015",
+   "docket_id": "9009",
+   "date_filed": "2026-12-03",
+   "first_seen": "2026-12-03",
+   "keywords": [
+    "AAUP"
+   ],
+   "case": "SAMPLE Plaintiff 9009 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09009",
+   "entry": "8",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>aaup</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100000",
+   "docket_id": "9011",
+   "date_filed": "2026-12-02",
+   "first_seen": "2026-12-02",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9011 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09011",
+   "entry": "31",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100031",
+   "docket_id": "9006",
+   "date_filed": "2026-12-01",
+   "first_seen": "2026-12-01",
+   "keywords": [
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9006 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09006",
+   "entry": "10",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100003",
+   "docket_id": "9004",
+   "date_filed": "2026-11-27",
+   "first_seen": "2026-11-27",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9004 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09004",
+   "entry": "60",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100002",
+   "docket_id": "9008",
+   "date_filed": "2026-11-25",
+   "first_seen": "2026-11-25",
+   "keywords": [
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9008 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09008",
+   "entry": "24",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100005",
+   "docket_id": "9013",
+   "date_filed": "2026-11-25",
+   "first_seen": "2026-11-25",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9013 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09013",
+   "entry": "22",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100008",
+   "docket_id": "9006",
+   "date_filed": "2026-11-23",
+   "first_seen": "2026-11-23",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9006 v. Example University",
+   "court": "E.D. Va.",
+   "docket": "1:25-cv-09006",
+   "entry": "19",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100035",
+   "docket_id": "9010",
+   "date_filed": "2026-11-22",
+   "first_seen": "2026-11-22",
+   "keywords": [
+    "AAUP",
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09010",
+   "entry": "22",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>aaup</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100018",
+   "docket_id": "9002",
+   "date_filed": "2026-11-21",
+   "first_seen": "2026-11-21",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9002 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09002",
+   "entry": "56",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100032",
+   "docket_id": "9009",
+   "date_filed": "2026-11-21",
+   "first_seen": "2026-11-21",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9009 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09009",
+   "entry": "37",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100016",
+   "docket_id": "9007",
+   "date_filed": "2026-11-20",
+   "first_seen": "2026-11-20",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9007 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09007",
+   "entry": "3",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100017",
+   "docket_id": "9011",
+   "date_filed": "2026-11-17",
+   "first_seen": "2026-11-17",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9011 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09011",
+   "entry": "2",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100006",
+   "docket_id": "9003",
+   "date_filed": "2026-11-13",
+   "first_seen": "2026-11-13",
+   "keywords": [
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9003 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09003",
+   "entry": "18",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100039",
+   "docket_id": "9003",
+   "date_filed": "2026-11-13",
+   "first_seen": "2026-11-13",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9003 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09003",
+   "entry": "1",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100036",
+   "docket_id": "9010",
+   "date_filed": "2026-11-12",
+   "first_seen": "2026-11-12",
+   "keywords": [
+    "Academic freedom",
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09010",
+   "entry": "3",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100037",
+   "docket_id": "9010",
+   "date_filed": "2026-11-12",
+   "first_seen": "2026-11-12",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09010",
+   "entry": "56",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100033",
+   "docket_id": "9006",
+   "date_filed": "2026-11-11",
+   "first_seen": "2026-11-11",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9006 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09006",
+   "entry": "28",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100012",
+   "docket_id": "9010",
+   "date_filed": "2026-11-10",
+   "first_seen": "2026-11-10",
+   "keywords": [
+    "Jewish Voice for Peace"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09010",
+   "entry": "18",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>jewish voice for peace</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100009",
+   "docket_id": "9004",
+   "date_filed": "2026-11-07",
+   "first_seen": "2026-11-07",
+   "keywords": [
+    "Shared governance",
+    "Jewish Voice for Peace"
+   ],
+   "case": "SAMPLE Plaintiff 9004 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09004",
+   "entry": "53",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100020",
+   "docket_id": "9004",
+   "date_filed": "2026-11-06",
+   "first_seen": "2026-11-06",
+   "keywords": [
+    "Shared governance"
+   ],
+   "case": "SAMPLE Plaintiff 9004 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09004",
+   "entry": "39",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>shared governance</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100022",
+   "docket_id": "9012",
+   "date_filed": "2026-11-04",
+   "first_seen": "2026-11-04",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9012 v. Example University",
+   "court": "D. Mass.",
+   "docket": "1:25-cv-09012",
+   "entry": "19",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100027",
+   "docket_id": "9010",
+   "date_filed": "2026-10-26",
+   "first_seen": "2026-10-26",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9010 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09010",
+   "entry": "31",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100011",
+   "docket_id": "9002",
+   "date_filed": "2026-10-25",
+   "first_seen": "2026-10-25",
+   "keywords": [
+    "Jewish Voice for Peace",
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9002 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09002",
+   "entry": "5",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>jewish voice for peace</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100014",
+   "docket_id": "9001",
+   "date_filed": "2026-10-22",
+   "first_seen": "2026-10-22",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9001 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09001",
+   "entry": "46",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100023",
+   "docket_id": "9003",
+   "date_filed": "2026-10-20",
+   "first_seen": "2026-10-20",
+   "keywords": [
+    "Tenure (faculty)"
+   ],
+   "case": "SAMPLE Plaintiff 9003 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09003",
+   "entry": "59",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>tenure (faculty)</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100026",
+   "docket_id": "9000",
+   "date_filed": "2026-10-19",
+   "first_seen": "2026-10-19",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9000 v. Example University",
+   "court": "N.D. Cal.",
+   "docket": "1:25-cv-09000",
+   "entry": "54",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100040",
+   "docket_id": "9006",
+   "date_filed": "2026-10-15",
+   "first_seen": "2026-10-15",
+   "keywords": [
+    "Academic freedom"
+   ],
+   "case": "SAMPLE Plaintiff 9006 v. Example University",
+   "court": "W.D. Tex.",
+   "docket": "1:25-cv-09006",
+   "entry": "57",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>academic freedom</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  },
+  {
+   "doc_id": "100019",
+   "docket_id": "9009",
+   "date_filed": "2026-10-14",
+   "first_seen": "2026-10-14",
+   "keywords": [
+    "Faculty handbook"
+   ],
+   "case": "SAMPLE Plaintiff 9009 v. Example University",
+   "court": "S.D.N.Y.",
+   "docket": "1:25-cv-09009",
+   "entry": "58",
+   "description": "SAMPLE: Motion for summary judgment",
+   "snippet": "SAMPLE text mentioning <mark>faculty handbook</mark> in a sample filing.",
+   "link": "",
+   "docket_link": ""
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal Docket Monitor</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1c;--muted:#6b6b6b;--card:#f4f4f1;--line:#dcdcd6;--accent:#1f5fbf;--bar:#3b78d4;--mark:#fff1a0;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#151515;--fg:#ececec;--muted:#9a9a9a;--card:#212121;--line:#333;--accent:#7db0ff;--bar:#4f8be0;--mark:#5c4f00;--warn:#f0a94a}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1200px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.banner{background:var(--card);border:1px solid var(--warn);color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:14px;display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px}
+.card .n{font-size:26px;font-weight:600}
+.card .l{color:var(--muted);font-size:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
+.panel{background:var(--card);border-radius:10px;padding:12px 14px}
+.panel h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.hbar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;cursor:pointer}
+.hbar .name{width:150px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .track{flex:1;background:var(--line);border-radius:4px;height:14px}
+.hbar .fill{background:var(--bar);height:100%;border-radius:4px}
+.hbar .val{width:34px;text-align:right;color:var(--muted)}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:120px}
+.weeks .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
+.weeks .b{width:100%;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+input,select,button{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg)}
+input[type=search]{min-width:220px}
+button{cursor:pointer}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.spacer{flex:1}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--card);position:sticky;top:0;cursor:pointer;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;margin:0 4px 3px 0;white-space:nowrap}
+.snip{color:var(--muted);font-size:13px;margin-top:3px}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+a{color:var(--accent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.count{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<h1>Federal Docket Monitor</h1>
+<div class="sub" id="sub">Loading…</div>
+<div class="banner" id="banner"></div>
+
+<div class="cards" id="cards"></div>
+<div class="charts">
+  <div class="panel"><h2>Matches by keyword (click to filter)</h2><div id="kwChart"></div></div>
+  <div class="panel"><h2>Filings per week (last 12 weeks)</h2><div class="weeks" id="weekChart"></div></div>
+</div>
+
+<div class="controls">
+  <button id="vFilings" class="active">Filings</button>
+  <button id="vCases">Cases</button>
+  <input type="search" id="q" placeholder="Search case, docket, text…">
+  <select id="fKw"></select>
+  <select id="fCourt"></select>
+  <select id="fStatus">
+    <option value="">Any status</option><option>New</option><option>Reviewed</option><option>Follow up</option><option>Ignore</option>
+  </select>
+  <select id="fDays">
+    <option value="0">All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option>
+  </select>
+  <span class="spacer"></span>
+  <span class="count" id="count"></span>
+  <button id="csv">Export CSV</button>
+  <label class="count">Load file: <input type="file" id="file" accept=".json"></label>
+</div>
+
+<div class="tablewrap"><table id="tbl"></table></div>
+
+<script>
+const STATUSES = ["New","Reviewed","Follow up","Ignore"];
+let DATA = {items: []}, VIEW = "filings", SORT = {key:"date_filed", dir:-1}, ST = {};
+
+// Triage status is saved in this browser only.
+try { ST = JSON.parse(localStorage.getItem("docket-status") || "{}"); } catch(e) { ST = {}; }
+function saveStatus(){ try { localStorage.setItem("docket-status", JSON.stringify(ST)); } catch(e) {} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const snip = s => esc(s).replace(/&lt;mark&gt;/g,"<mark>").replace(/&lt;\/mark&gt;/g,"</mark>");
+const status = i => ST[i.doc_id] || "New";
+const daysAgo = d => d ? (Date.now() - new Date(d + "T00:00:00").getTime()) / 864e5 : 9999;
+
+async function load(){
+  try {
+    const r = await fetch("data.json", {cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    setData(await r.json());
+  } catch(e) {
+    $("sub").textContent = "Couldn't load data.json. Use “Load file” to open one.";
+    render();
+  }
+}
+function setData(d){
+  DATA = d || {items: []};
+  const b = $("banner");
+  b.style.display = DATA.sample ? "block" : "none";
+  if (DATA.sample) b.textContent = "Sample data for previewing the layout. These are not real cases.";
+  $("sub").textContent = DATA.updated
+    ? "Last updated " + new Date(DATA.updated).toLocaleString() + " · RECAP archive only (not all PACER filings)"
+    : "No data yet. Run the GitHub workflow to populate it.";
+  fillSelect("fKw", "All keywords", [...new Set(DATA.items.flatMap(i => i.keywords))].sort());
+  fillSelect("fCourt", "All courts", [...new Set(DATA.items.map(i => i.court).filter(Boolean))].sort());
+  render();
+}
+function fillSelect(id, all, vals){
+  const el = $(id), cur = el.value;
+  el.innerHTML = `<option value="">${all}</option>` + vals.map(v => `<option>${esc(v)}</option>`).join("");
+  el.value = vals.includes(cur) ? cur : "";
+}
+
+function filtered(){
+  const q = $("q").value.trim().toLowerCase(), kw = $("fKw").value, ct = $("fCourt").value,
+        st = $("fStatus").value, dy = +$("fDays").value;
+  return DATA.items.filter(i =>
+    (!kw || i.keywords.includes(kw)) && (!ct || i.court === ct) && (!st || status(i) === st) &&
+    (!dy || daysAgo(i.date_filed) <= dy) &&
+    (!q || [i.case,i.docket,i.court,i.description,i.snippet].join(" ").toLowerCase().includes(q)));
+}
+
+function renderCards(all){
+  const cases = new Set(all.map(i => i.docket_id || i.case + i.docket));
+  const fresh = all.filter(i => daysAgo(i.date_filed) <= 7).length;
+  const unrev = all.filter(i => status(i) === "New").length;
+  const courts = new Set(all.map(i => i.court)).size;
+  $("cards").innerHTML = [[all.length,"Filings matched"],[cases.size,"Distinct cases"],[fresh,"Filed in last 7 days"],[unrev,"Not yet reviewed"],[courts,"Courts"]]
+    .map(([n,l]) => `<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+function renderCharts(all){
+  const counts = {};
+  all.forEach(i => i.keywords.forEach(k => counts[k] = (counts[k]||0) + 1));
+  (DATA.queries || []).forEach(k => counts[k] = counts[k] || 0);
+  const max = Math.max(1, ...Object.values(counts));
+  $("kwChart").innerHTML = Object.entries(counts).sort((a,b) => b[1]-a[1]).map(([k,v]) =>
+    `<div class="hbar" data-kw="${esc(k)}"><span class="name" title="${esc(k)}">${esc(k)}</span><span class="track"><div class="fill" style="width:${v/max*100}%"></div></span><span class="val">${v}</span></div>`).join("") || '<div class="empty">No data</div>';
+  document.querySelectorAll(".hbar").forEach(el => el.onclick = () => { $("fKw").value = el.dataset.kw; render(); });
+
+  const now = new Date(); now.setHours(0,0,0,0);
+  const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6) % 7));
+  const wk = Array.from({length:12}, (_,n) => { const d = new Date(mon); d.setDate(mon.getDate() - 7*(11-n)); return {d, n:0}; });
+  all.forEach(i => { const t = new Date(i.date_filed + "T00:00:00");
+    for (let n = 11; n >= 0; n--) if (t >= wk[n].d) { wk[n].n++; break; } });
+  const wmax = Math.max(1, ...wk.map(w => w.n));
+  $("weekChart").innerHTML = wk.map(w =>
+    `<div class="col" title="Week of ${w.d.toLocaleDateString()}">${w.n}<div class="b" style="height:${w.n/wmax*85}%"></div><span>${w.d.getMonth()+1}/${w.d.getDate()}</span></div>`).join("");
+}
+
+function sortItems(arr){
+  const {key, dir} = SORT;
+  return arr.slice().sort((a,b) => {
+    const x = key === "status" ? status(a) : (a[key] ?? ""), y = key === "status" ? status(b) : (b[key] ?? "");
+    return (x > y ? 1 : x < y ? -1 : 0) * dir;
+  });
+}
+function th(label, key){ return `<th data-k="${key}">${label}${SORT.key === key ? (SORT.dir > 0 ? " ▲" : " ▼") : ""}</th>`; }
+
+function renderFilings(rows){
+  const body = sortItems(rows).slice(0, 500).map(i => `<tr>
+    <td>${(i.first_seen && daysAgo(i.first_seen) <= 2) ? '<span class="dot" title="Newly found"></span>' : ""}${esc(i.date_filed)}</td>
+    <td><b>${esc(i.case || "Unknown case")}</b><div class="count">${esc(i.docket)}${i.entry ? " · entry " + esc(i.entry) : ""}</div>
+      ${i.description ? `<div>${esc(i.description)}</div>` : ""}${i.snippet ? `<div class="snip">${snip(i.snippet)}</div>` : ""}</td>
+    <td>${esc(i.court)}</td>
+    <td>${i.keywords.map(k => `<span class="tag">${esc(k)}</span>`).join("")}</td>
+    <td><select data-id="${esc(i.doc_id)}" class="st">${STATUSES.map(s => `<option${s === status(i) ? " selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td>${(i.link || i.docket_link) ? `<a href="${esc(i.link || i.docket_link)}" target="_blank" rel="noopener">Open</a>` : ""}</td></tr>`).join("");
+  $("tbl").innerHTML = `<thead><tr>${th("Filed","date_filed")}${th("Case / filing","case")}${th("Court","court")}<th>Keywords</th>${th("Status","status")}<th>Link</th></tr></thead>
+    <tbody>${body || '<tr><td colspan="6" class="empty">No matching filings.</td></tr>'}</tbody>`;
+  document.querySelectorAll("select.st").forEach(el => el.onchange = () => { ST[el.dataset.id] = el.value; saveStatus(); renderCards(filtered()); });
+}
+
+function renderCases(rows){
+  const g = {};
+  rows.forEach(i => { const k = i.docket_id || i.case + "|" + i.docket;
+    const c = g[k] = g[k] || {case:i.case, docket:i.docket, court:i.court, link:i.docket_link, n:0, last:"", kws:new Set()};
+    c.n++; if (i.date_filed > c.last) c.last = i.date_filed; i.keywords.forEach(x => c.kws.add(x)); });
+  const list = Object.values(g).sort((a,b) => b.last.localeCompare(a.last));
+  $("tbl").innerHTML = `<thead><tr><th>Case</th><th>Court</th><th>Docket #</th><th>Filings</th><th>Latest</th><th>Keywords</th><th>Link</th></tr></thead><tbody>` +
+    (list.map(c => `<tr><td><b>${esc(c.case || "Unknown case")}</b></td><td>${esc(c.court)}</td><td>${esc(c.docket)}</td><td>${c.n}</td><td>${esc(c.last)}</td>
+      <td>${[...c.kws].map(k => `<span class="tag">${esc(k)}</span>`).join("")}</td>
+      <td>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">Docket</a>` : ""}</td></tr>`).join("") || '<tr><td colspan="7" class="empty">No matching cases.</td></tr>') + "</tbody>";
+}
+
+function render(){
+  const rows = filtered();
+  renderCards(rows); renderCharts(rows);
+  $("count").textContent = rows.length + " filing" + (rows.length === 1 ? "" : "s");
+  VIEW === "filings" ? renderFilings(rows) : renderCases(rows);
+  document.querySelectorAll("th[data-k]").forEach(el => el.onclick = () => {
+    SORT = {key: el.dataset.k, dir: SORT.key === el.dataset.k ? -SORT.dir : -1}; render(); });
+}
+
+function exportCsv(){
+  const cols = ["date_filed","case","court","docket","entry","description","link","doc_id"];
+  const q = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+  const lines = [[...cols,"keywords","status"].join(",")].concat(filtered().map(i =>
+    [...cols.map(c => q(i[c])), q(i.keywords.join("; ")), q(status(i))].join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+  a.download = "docket-matches.csv"; a.click();
+}
+
+["q","fKw","fCourt","fStatus","fDays"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", render));
+$("vFilings").onclick = () => { VIEW = "filings"; $("vFilings").classList.add("active"); $("vCases").classList.remove("active"); render(); };
+$("vCases").onclick = () => { VIEW = "cases"; $("vCases").classList.add("active"); $("vFilings").classList.remove("active"); render(); };
+$("csv").onclick = exportCsv;
+$("file").onchange = e => { const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { try { setData(JSON.parse(r.result)); } catch(err) { alert("That file isn't valid JSON."); } }; r.readAsText(f); };
+load();
+</script>
+</body>
+</html>
